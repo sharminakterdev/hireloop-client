@@ -58,7 +58,7 @@ export function Navbar() {
                 "bg-indigo-600 text-white hover:bg-indigo-500"
               )}
             >
-              Get Started
+             Sign up
             </Link>
           </div>
         </div>
