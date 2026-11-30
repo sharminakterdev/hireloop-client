@@ -1,5 +1,8 @@
 "use client";
 
+
+"use client";
+
 import type { FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,25 +17,46 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import logo from "@/app/assets/logo.png";
+import { authClient } from "@/lib/auth-client";
 
 export default function SignInPage() {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget));
-    // TODO: integrate better-auth (authClient.signIn.email) later
-    console.log("Sign in form data:", data);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  const formData = new FormData(event.currentTarget);
+
+  const { data, error } = await authClient.signIn.email({
+    email: formData.get("email") as string,
+    password: formData.get("password") as string,
+    callbackURL: "/",
+  });
+
+  if (error) {
+    console.log("Signin Error:", error);
+    return;
   }
 
+  console.log("Signin Successful:", data);
+}
   return (
     <main className="flex flex-1 items-center justify-center bg-zinc-50 px-4 py-12 dark:bg-black">
       <div className="flex w-full max-w-sm flex-col items-center gap-6">
-        <Image src={logo} alt="hireLoop" width={120} height={40} className="h-8 w-auto" />
+        <Image
+          src={logo}
+          alt="hireLoop"
+          width={120}
+          height={40}
+          className="h-8 w-auto"
+        />
 
         <Card className="w-full">
           <CardHeader>
             <CardTitle className="text-lg">Welcome back</CardTitle>
-            <CardDescription>Sign in to your hireLoop account</CardDescription>
+            <CardDescription>
+              Sign in to your hireLoop account
+            </CardDescription>
           </CardHeader>
+
           <CardContent>
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
