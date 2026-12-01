@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { z } from "zod";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
@@ -11,14 +12,19 @@ export const auth = betterAuth({
     enabled: true, 
   },
 
-   user: {
-       additionalFields: {
-          role: {
-              type: ['seeker','recruiter','admin'],
-              input: false
-            } 
-        }
+  user: {
+    additionalFields: {
+      role: {
+        type: ["seeker","recruiter","admin"],
+        input: true,
+        defaultValue: "seeker",
+        validator: {
+          input: z.enum(["seeker", "recruiter", "admin"]),
+        },
+      },
     },
+  },
+
    
 
    socialProviders: {
