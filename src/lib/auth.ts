@@ -12,19 +12,19 @@ export const auth = betterAuth({
     enabled: true, 
   },
 
-  user: {
-    additionalFields: {
-      role: {
-        type: ["seeker","recruiter","admin"],
-        input: true,
-        defaultValue: "seeker",
-        validator: {
-          input: z.enum(["seeker", "recruiter", "admin"]),
-        },
+ user: {
+  additionalFields: {
+    role: {
+      type: ["seeker", "recruiter"],
+      required: false,
+      input: true,
+      defaultValue: "seeker",
+      validator: {
+        input: z.enum(["seeker", "recruiter"]),
       },
     },
   },
-
+},
    
 
    socialProviders: {

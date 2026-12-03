@@ -20,30 +20,48 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export default function SignUpPage() {
   const [showPassword, setShowPassword] = useState(false);
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
+  const formData = new FormData(event.currentTarget);
 
-    const roleValue = formData.get("role");
-    const role = roleValue === "recruiter" ? "recruiter" : "seeker";
+  const name = formData.get("name") as string;
+  const email = formData.get("email") as string;
+  const password = formData.get("password") as string;
 
+  const roleValue = formData.get("role");
+  const role = roleValue === "recruiter" ? "recruiter" : "seeker";
+
+  // Check form data
+  console.log("Signup Data:", {
+    name,
+    email,
+    role,
+    passwordLength: password.length,
+  });
+
+  try {
     const { data, error } = await authClient.signUp.email({
-      name: formData.get("name") as string,
-      email: formData.get("email") as string,
-      password: formData.get("password") as string,
+      name,
+      email,
+      password,
       role,
       callbackURL: "/sign-in",
     });
 
     if (error) {
-      console.log("Signup Error:", error.message);
+      console.log("Signup Error:", error);
+      console.log("Error Message:", error.message);
+      console.log("Error Code:", error.code);
       return;
     }
 
     console.log("Signup Successful:", data);
-  }
 
+  } catch (err) {
+    console.error("Unexpected Signup Error:", err);
+  }
+}
   return (
     <main className="min-h-screen bg-white p-3 md:p-6">
 
