@@ -9,17 +9,19 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 import logo from "@/app/assets/logo.png";
 
-const navLinks = [
-  { label: "Browse Jobs", href: "/jobs" },
-  { label: "Company", href: "/company" },
-  { label: "Pricing", href: "/pricing" },
-];
+
 
 export function Navbar() {
   const router = useRouter();
 
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
+const navLinks = [
+  { label: "Browse Jobs", href: "/jobs" },
+  { label: "Company", href: "/company" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Dashboard", href: `/dashboard/${session?.user.role}`},
+];
 
   const handleSignOut = async () => {
     const { error } = await authClient.signOut();
