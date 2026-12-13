@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getJobById } from "@/lib/api/jobs";
+import { ApplyButton } from "./ApplyButton";
 
 type Job = {
   _id: string;
@@ -216,17 +217,7 @@ const JobDetailsPage = async ({
 
             </div>
 
-            {/* Apply Button */}
-            <button
-              disabled
-              className="mt-8 w-full cursor-not-allowed rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black opacity-60"
-            >
-              Apply Now (Coming Soon)
-            </button>
-
-            <p className="mt-3 text-center text-xs text-gray-500">
-              Application feature will be available soon.
-            </p>
+            <ApplyButton />
 
           </aside>
 

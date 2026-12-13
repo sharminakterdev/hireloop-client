@@ -190,7 +190,7 @@ export default async function BrowseJobsPage({
 
                   {search && (
                     <p className="mt-1 text-xs text-gray-400">
-                      Search results for: "{search}"
+                      Search results for: &quot;{search}&quot;
                     </p>
                   )}
                 </div>
